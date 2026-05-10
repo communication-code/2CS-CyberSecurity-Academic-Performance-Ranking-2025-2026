@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classement ESTIN – 2CS Cybersécurité</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red:    #c8102e;
+    --gold:   #b8963e;
+    --black:  #0a0a0a;
+    --bg:     #f5f0e8;
+    --cream:  #faf6ee;
+    --border: #d4c5a0;
+    --text:   #1a1a1a;
+    --muted:  #6b6055;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'EB Garamond', serif;
+    min-height: 100vh;
+  }
+
+  /* TOP BAR */
+  .top-bar {
+    background: var(--black);
+    padding: 9px 0;
+    text-align: center;
+  }
+  .top-bar span {
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  /* BANNER */
+  .banner {
+    background: var(--black);
+    border-bottom: 3px solid var(--red);
+    padding: 28px 48px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand .big   { font-family:'Playfair Display',serif; font-size:48px; font-weight:900; color:#fff; letter-spacing:2px; display:block; }
+  .brand .small { font-size:13px; letter-spacing:6px; color:#888; display:block; margin-top:4px; }
+  .banner-right { text-align:right; }
+  .banner-right .lbl  { color:var(--gold); font-size:11px; letter-spacing:3px; text-transform:uppercase; display:block; margin-bottom:4px; }
+  .banner-right .year { color:#fff; font-family:'Playfair Display',serif; font-size:30px; font-weight:700; }
+
+  /* SECTION HEAD */
+  .section-head {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 38px 60px 30px;
+    text-align: center;
+  }
+  .tag {
+    display:inline-block; background:var(--red); color:#fff;
+    font-size:10px; letter-spacing:4px; text-transform:uppercase;
+    padding:4px 14px; margin-bottom:16px;
+  }
+  .section-head h1 {
+    font-family:'Playfair Display',serif; font-size:40px; font-weight:900;
+    line-height:1.2; color:var(--black); margin-bottom:10px;
+  }
+  .section-head h1 em { color:var(--red); font-style:italic; }
+  .divider { width:56px; height:2px; background:var(--gold); margin:16px auto; }
+  .section-head p { font-size:15px; color:var(--muted); font-style:italic; }
+
+  /* STATS BAR */
+  .stats {
+    background:var(--black);
+    display:flex; justify-content:center; gap:60px; padding:16px 40px;
+  }
+  .stat { text-align:center; }
+  .stat b { font-family:'Playfair Display',serif; font-size:24px; font-weight:700; color:var(--gold); display:block; }
+  .stat small { font-size:10px; color:#aaa; letter-spacing:2px; text-transform:uppercase; }
+
+  /* CONTENT */
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 24px 72px;
+  }
+
+  /* LIST HEADER */
+  .list-head {
+    background: linear-gradient(135deg,#0d0d1a 0%,#0a1628 100%);
+    border: 1px solid #1e3a5f;
+    border-left: 4px solid #00e5ff;
+    padding: 20px 24px 14px;
+  }
+  .cyber-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:#0d0d1a; color:#00e5ff;
+    border:1px solid #00e5ff44;
+    padding:4px 12px; font-size:10px; letter-spacing:3px; text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .cyber-badge .dot {
+    width:7px; height:7px; border-radius:50%; background:#00e5ff;
+    animation:pulse 1.5s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+  .list-head h2 { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:#e0f4ff; }
+  .list-head p  { font-size:11px; color:#6ab0d4; letter-spacing:1.5px; text-transform:uppercase; margin-top:4px; }
+
+  /* RANK ENTRY */
+  .entry {
+    display:grid;
+    grid-template-columns:58px 1fr auto;
+    align-items:center; gap:0 22px;
+    padding:18px 24px;
+    background:#0d0d1a;
+    border-bottom:1px solid #1a2a3a;
+    position:relative; overflow:hidden;
+    transition:background .2s;
+  }
+  .entry::before {
+    content:''; position:absolute; left:0; top:0; bottom:0; width:0;
+    background:#00e5ff; transition:width .3s;
+  }
+  .entry:hover { background:#111827; }
+  .entry:hover::before { width:3px; }
+
+  .entry.r1  { background:#0a1628; border-left:4px solid #00e5ff; }
+  .entry.r1b { background:#0a1628; border-left:4px solid #00e5ff; }
+  .entry.r3  { background:#0e1422; border-left:4px solid #3b82f6; }
+
+  .rank-num {
+    font-family:'Playfair Display',serif;
+    font-size:26px; font-weight:900; color:#3b82f6;
+    text-align:center; line-height:1;
+  }
+  .entry.r1  .rank-num,
+  .entry.r1b .rank-num { color:#00e5ff; font-size:30px; }
+
+  .medal { font-size:18px; margin-left:4px; }
+
+  .name { font-family:'Playfair Display',serif; font-size:19px; font-weight:700; color:#e0f4ff; }
+  .meta { font-size:11px; color:#6ab0d4; letter-spacing:1px; text-transform:uppercase; margin-top:2px; }
+  .meta em { color:#00e5ff; font-style:normal; }
+
+  .score { text-align:right; }
+  .score b { font-family:'Playfair Display',serif; font-size:26px; font-weight:900; color:#00e5ff; display:block; line-height:1; }
+  .entry.r3  .score b,
+  .entry:not(.r1):not(.r1b):not(.r3) .score b { color:#7dd3fc; }
+  .score small { font-size:9px; color:#6ab0d4; letter-spacing:2px; text-transform:uppercase; }
+
+  /* FOOT BAR */
+  .foot-bar {
+    background:#0d0d1a; border:1px solid #1e3a5f;
+    padding:12px 24px;
+    display:flex; justify-content:flex-end; align-items:center; gap:10px;
+  }
+  .foot-bar span   { color:#6ab0d4; font-size:13px; }
+  .foot-bar strong { color:#00e5ff; font-family:'Playfair Display',serif; font-size:20px; }
+
+  /* PAGE FOOTER */
+  .footer {
+    background:var(--black); border-top:3px solid var(--red);
+    padding:26px 48px;
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:14px;
+  }
+  .footer .f-brand { font-family:'Playfair Display',serif; font-size:20px; font-weight:900; color:#fff; }
+  .footer .f-brand em { color:var(--red); font-style:normal; }
+  .footer .f-info  { font-size:11px; color:#555; text-align:right; line-height:1.6; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <span>ESTIN &nbsp;·&nbsp; École Supérieure en Technologies de l'Information et du Numérique &nbsp;·&nbsp; Béjaïa, Algérie</span>
+</div>
+
+<div class="banner">
+  <div class="brand">
+    <span class="big">ESTIN</span>
+    <span class="small">BÉJAÏA · ALGÉRIE</span>
+  </div>
+  <div class="banner-right">
+    <span class="lbl">Classement académique</span>
+    <span class="year">2025 / 2026</span>
+  </div>
+</div>
+
+<div class="section-head">
+  <div class="tag">Palmarès Officiel · Semestre 1</div>
+  <h1>Les 10 Premiers<br>de la Promotion <em>2CS</em></h1>
+  <div class="divider"></div>
+  <p>Spécialité Cybersécurité — Classement basé sur les moyennes du Semestre 1 · Année académique 2025–2026</p>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>2CS</b><small>Promotion</small></div>
+  <div class="stat"><b>10</b><small>Étudiants classés</small></div>
+  <div class="stat"><b>68</b><small>Total promotion</small></div>
+  <div class="stat"><b>S1</b><small>Semestre</small></div>
+</div>
+
+<div class="content">
+
+  <div class="list-head">
+    <div class="cyber-badge"><span class="dot"></span>Spécialité Cybersécurité</div>
+    <h2>2CS Cybersécurité</h2>
+    <p>Top 10 · Promotion 68 étudiants · Semestre 1 · 2025–2026</p>
+  </div>
+
+  <div class="entry r1">
+    <div class="rank-num">1<span class="medal">🥇</span></div>
+    <div class="info"><div class="name">Benmeddour Rymene</div><div class="meta">2CS · Cybersécurité · ESTIN · <em>Ex-æquo</em></div></div>
+    <div class="score"><b>17,19</b><small>Moyenne / 20</small></div>
+  </div>
+
+  <div class="entry r1b">
+    <div class="rank-num">1<span class="medal">🥇</span></div>
+    <div class="info"><div class="name">Farez Ania</div><div class="meta">2CS · Cybersécurité · ESTIN · <em>Ex-æquo</em></div></div>
+    <div class="score"><b>17,19</b><small>Moyenne / 20</small></div>
+  </div>
+
+  <div class="entry r3">
+    <div class="rank-num">3<span class="medal">🥉</span></div>
+    <div class="info"><div class="name">Aït Seddik Celia</div><div class="meta">2CS · Cybersécurité · ESTIN</div></div>
+    <div class="score"><b>16,08</b><small>Moyenne / 20</small></div>
+  </div>
+
+  <div class="entry">
+    <div class="rank-num">4</div>
+    <div class="info"><div class="name">Ziad Melissa</div><div class="meta">2CS · Cybersécurité · ESTIN</div></div>
+    <div class="score"><b>15,91</b><small>Moyenne / 20</small></div>
+  </div>
+
+  <div class="entry">
+    <div class="rank-num">5</div>
+    <div class="info"><div class="name">Belkerdid Islam</div><div class="meta">2CS · Cybersécurité · ESTIN</div></div>
+    <div class="score"><b>15,70</b><small>Moyenne / 20</small></div>
+  </div>
+
+  <div class="entry">
+    <div class="rank-num">6</div>
+    <div class="info"><div class="name">Madoui Roufaida</div><div class="meta">2CS · Cybersécurité · ESTIN</div></div>
+    <div class="score"><b>15,18</b><small>Moyenne / 20</small></div>
+  </div>
+
+  <div class="entry">
+    <div class="rank-num">7</div>
+    <div class="info"><div class="name">Kerbous Lynda</div><div class="meta">2CS · Cybersécurité · ESTIN</div></div>
+    <div class="score"><b>15,17</b><small>Moyenne / 20</small></div>
+  </div>
+
+  <div class="entry">
+    <div class="rank-num">8</div>
+    <div class="info"><div class="name">Madi Abdelawal</div><div class="meta">2CS · Cybersécurité · ESTIN</div></div>
+    <div class="score"><b>14,97</b><small>Moyenne / 20</small></div>
+  </div>
+
+  <div class="entry">
+    <div class="rank-num">9</div>
+    <div class="info"><div class="name">Souilah Inass</div><div class="meta">2CS · Cybersécurité · ESTIN</div></div>
+    <div class="score"><b>14,64</b><small>Moyenne / 20</small></div>
+  </div>
+
+  <div class="entry">
+    <div class="rank-num">10</div>
+    <div class="info"><div class="name">Boukrou Yasmine</div><div class="meta">2CS · Cybersécurité · ESTIN</div></div>
+    <div class="score"><b>14,63</b><small>Moyenne / 20</small></div>
+  </div>
+
+  <div class="foot-bar">
+    <span>Promotion totale :</span>
+    <strong>68 étudiants</strong>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="f-brand">ESTIN <em>·</em> <span style="font-size:14px;color:#555;font-weight:400;">Classement Officiel</span></div>
+  <div class="f-info">
+    Classement académique S1 · Année 2025–2026<br>
+    ESTIN — École Supérieure en Technologies de l'Information et du Numérique
+  </div>
+</div>
+
+</body>
+</html>
